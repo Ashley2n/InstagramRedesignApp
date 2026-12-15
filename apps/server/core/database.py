@@ -12,8 +12,6 @@ ENV_PATH = BASE_DIR / ".env"
 load_dotenv(dotenv_path=ENV_PATH)
 
 DATABASE_URL = os.getenv("DATABASE_URL")
-# print('\n Watch')
-# print("Database Url: ", DATABASE_URL)
 
 engine = create_engine(DATABASE_URL)
 
@@ -24,3 +22,10 @@ SessionLocal = sessionmaker(
 )
 
 Base = declarative_base()
+
+def get_session():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
